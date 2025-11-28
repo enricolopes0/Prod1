@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="dashboard-container">
+      <div class="dashboard-header">
+        <h1>Bem-vindo ao Dashboard!</h1>
+        <button class="btn-logout" onclick="logout()">Sair</button>
+      </div>
+
+      <div class="dashboard-content">
+        <div class="user-info">
+          <h2>Informações do Usuário</h2>
+          <div class="info-group">
+            <label>Nome:</label>
+            <p id="userName">Carregando...</p>
+          </div>
+          <div class="info-group">
+            <label>Email:</label>
+            <p id="userEmail">Carregando...</p>
+          </div>
+          <div class="info-group">
+            <label>ID:</label>
+            <p id="userId">Carregando...</p>
+          </div>
+        </div>
+
+        <div class="dashboard-actions">
+          <h2>Ações</h2>
+          <button class="btn-action" onclick="editarPerfil()">Editar Perfil</button>
+          <button class="btn-action" onclick="alterarSenha()">Alterar Senha</button>
+          <button class="btn-action btn-danger" onclick="logout()">Sair da Conta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
+
+MONGODB_URI=mongodb+srv://seu_usuario:sua_senha@seu_cluster.mongodb.net/login-app

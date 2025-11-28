@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login e Cadastro</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="form-container">
+      <div class="form-toggle">
+        <button class="toggle-btn active" id="loginBtn">Login</button>
+        <button class="toggle-btn" id="registerBtn">Cadastro</button>
+      </div>
+
+      <!-- Formulário de Login -->
+      <form id="loginForm" class="form active" action="/auth/login" method="POST">
+        <h2>Bem-vindo de volta!</h2>
+        <% if (typeof message !== 'undefined') { %>
+          <div class="message"><%= message %></div>
+        <% } %>
+        
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input 
+            type="email" 
+            id="loginEmail" 
+            name="email" 
+            placeholder="seu@email.com" 
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="loginSenha">Senha</label>
+          <input 
+            type="password" 
+            id="loginSenha" 
+            name="senha" 
+            placeholder="Sua senha" 
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn-submit">Entrar</button>
+      </form>
+
+      <!-- Formulário de Cadastro -->
+      <form id="registerForm" class="form" action="/auth/cadastro" method="POST">
+        <h2>Criar Conta</h2>
+        <% if (typeof message !== 'undefined') { %>
+          <div class="message"><%= message %></div>
+        <% } %>
+        
+        <div class="form-group">
+          <label for="registerNome">Nome</label>
+          <input 
+            type="text" 
+            id="registerNome" 
+            name="nome" 
+            placeholder="Seu nome completo" 
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="registerEmail">Email</label>
+          <input 
+            type="email" 
+            id="registerEmail" 
+            name="email" 
+            placeholder="seu@email.com" 
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="registerSenha">Senha</label>
+          <input 
+            type="password" 
+            id="registerSenha" 
+            name="senha" 
+            placeholder="Mínimo 6 caracteres" 
+            required
+            minlength="6"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="registerSenhaConfirm">Confirmar Senha</label>
+          <input 
+            type="password" 
+            id="registerSenhaConfirm" 
+            name="senhaConfirm" 
+            placeholder="Confirme sua senha" 
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn-submit">Cadastrar</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>
